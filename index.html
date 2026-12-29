@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP Awareness Lab</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>IP Awareness Lab</h1>
+<p class="tag">Understand what websites can see.</p>
+<p>Every website receives a network address with your request. This lab shows the one it received from you.</p>
+</header>
+<p class="notice">Privacy: opening this page automatically sends your connection address to this server to be shown back to you. The app does not save it. A hosting or tunnel provider may keep its own logs. An IP address does not identify a specific person.</p>
+<section class="panel" aria-live="polite">
+<p id="status" data-state="waiting">Waiting</p>
+<h2 id="ip">No result yet</h2>
+<dl>
+<dt>IP version</dt><dd id="version">-</dd>
+<dt>Classification</dt><dd id="classification">-</dd>
+<dt>Protocol</dt><dd id="protocol">-</dd>
+<dt>Detected (UTC)</dt><dd id="timestamp">-</dd>
+<dt>Source</dt><dd id="source">-</dd>
+</dl>
+<p id="explanation"></p>
+<button id="again" type="button">DETECT AGAIN</button>
+<noscript><p>Enable JavaScript to run the detection.</p></noscript>
+</section>
+<h2>How your request travels</h2>
+<ol class="flow">
+<li><b>Browser</b> asks for data</li>
+<li><b>Network</b> routes it, often through NAT</li>
+<li><b>Reverse proxy</b> (ngrok, if used) forwards it</li>
+<li><b>Web server</b> reads the connection address</li>
+<li><b>Response</b> returns the result to you</li>
+</ol>
+<h2>Network basics</h2>
+<details open><summary>Public IP</summary><p>An address routable on the internet. Many users can share one.</p></details>
+<details><summary>Private IP</summary><p>Used inside a local network, such as 192.168.x.x. Websites across the internet do not normally receive it from the connection.</p></details>
+<details><summary>HTTP request</summary><p>A message asking a server for something. It travels over a connection that has a source address.</p></details>
+<details><summary>HTTPS</summary><p>HTTP encrypted with TLS. It protects content in transit but does not hide your address from the destination. With ngrok, TLS ends at ngrok.</p></details>
+<details><summary>VPN and proxy</summary><p>They connect on your behalf, so the server sees their exit address instead of yours.</p></details>
+</main>
+<script src="/script.js"></script>
+</body>
+</html>
